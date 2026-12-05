@@ -19,29 +19,29 @@ def create_room(username, topic_id, max_players, time_limit):
     pass
 
 
-def join_room(username, room_id):
+def join_room(room_id, username):
     pass
 
 
-def wait_for_players(room_id):
+def get_room_state(room_id):
     pass
 
 
-def get_question(room_id, round_index):
+def get_question(room_id):
     pass
 
 
-def submit_answer(username, room_id, round_index, choice):
+def submit_answer(room_id, username, q_index, choice):
     pass
 
 
-def wait_round_results(room_id, round_index):
+def wait_round(room_id, q_index):
     pass
 
 
-def finish_game(username, room_id):
+def get_final_results(room_id, username):
     pass
 
 
-def remove_player(username):
+def remove_player_from_rooms(username):
     pass

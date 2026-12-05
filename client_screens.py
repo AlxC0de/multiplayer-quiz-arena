@@ -1,33 +1,25 @@
 import time
 
 
-def topics_menu(client_socket, send_request, validate_int, username):
+def view_topics_screen(sock, username, send_request, input_int):
     pass
 
 
-def view_topics_screen(client_socket, send_request, validate_int):
+def create_topic_screen(sock, send_request):
     pass
 
 
-def create_topic_screen(client_socket, send_request, username):
+def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
     pass
 
 
-def update_topic_screen(client_socket, send_request, validate_int):
+def topics_menu(sock, username, send_request, input_int):
     pass
 
 
-def delete_topic_screen(client_socket, send_request, validate_int):
+def play_quiz_screen(sock, room_id, send_request):
     pass
 
 
-def browse_rooms_screen(client_socket, send_request, validate_int, username):
-    pass
-
-
-def create_room_screen(client_socket, send_request, validate_int, username):
-    pass
-
-
-def play_game_loop(client_socket, send_request, room_id, total_rounds, time_limit, max_players):
+def rooms_menu(sock, username, send_request, input_int):
     pass
