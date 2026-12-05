@@ -8,19 +8,9 @@ DEFAULT_PORT = 5000
 
 
 def connect_to_server():
-    ip = input(f"Server IP [{DEFAULT_IP}]: ").strip() or DEFAULT_IP
-
-    port_text = input(f"Server Port [{DEFAULT_PORT}]: ").strip()
-
     try:
-        port = int(port_text) if port_text else DEFAULT_PORT
-
-        if port < 1 or port > 65535:
-            print("[!] Invalid port number.")
-            return None
-
         client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        client_socket.connect((ip, port))
+        client_socket.connect((DEFAULT_IP, DEFAULT_PORT))
 
         print("[+] Connected to server successfully!")
         return client_socket
