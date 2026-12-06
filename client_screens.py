@@ -1,16 +1,16 @@
-
 import time
+from colors import print_green, print_red, print_blue, print_yellow
 
 
 def view_topics_screen(sock, username, send_request, input_int):
     res = send_request(sock, {"action": "list_topics"})
 
     if res["status"] != "OK":
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
         return
 
-    print("\n========== ALL TOPICS ==========")
-    print(f"{'ID':<5} {'Topic Title':<25} {'Questions':<12} {'Author'}")
+    print_blue("\n========== ALL TOPICS ==========")
+    print_yellow(f"{'ID':<5} {'Topic Title':<25} {'Questions':<12} {'Author'}")
     print("-" * 60)
 
     for topic in res["data"]:
@@ -26,23 +26,23 @@ def view_topics_screen(sock, username, send_request, input_int):
     res = send_request(sock, {"action": "get_topic", "topic_id": tid})
 
     if res["status"] != "OK":
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
         return
 
     topic = res["data"]
-    print(f"\n--- {topic['title']} (by {topic['author']}) ---")
+    print_blue(f"\n--- {topic['title']} (by {topic['author']}) ---")
 
     for i, question in enumerate(topic["questions"], 1):
         print(f"\n{i}. {question['text']}")
         for option in question["options"]:
             print(f"   {option}")
-        print(f"Answer: {question['answer']}")
+        print_green(f"Answer: {question['answer']}")
 
     input("\nPress Enter to continue...")
 
 
 def create_topic_screen(sock, send_request):
-    print("\n========== CREATE NEW TOPIC ==========")
+    print_blue("\n========== CREATE NEW TOPIC ==========")
     title = input("Enter new topic title (or '0' to cancel): ").strip()
 
     if title == "0" or title == "":
@@ -54,7 +54,7 @@ def create_topic_screen(sock, send_request):
         q_text = input("\nQuestion text: ").strip()
 
         if q_text == "":
-            print("[!] Question cannot be empty.")
+            print_red("[!] Question cannot be empty.")
             continue
 
         a = input("Option A: ").strip()
@@ -63,7 +63,7 @@ def create_topic_screen(sock, send_request):
         d = input("Option D: ").strip()
 
         if not a or not b or not c or not d:
-            print("[!] Options cannot be empty.")
+            print_red("[!] Options cannot be empty.")
             continue
 
         options = [f"A) {a}", f"B) {b}", f"C) {c}", f"D) {d}"]
@@ -72,7 +72,7 @@ def create_topic_screen(sock, send_request):
             ans = input("Correct answer (A/B/C/D): ").strip().upper()
             if ans in ["A", "B", "C", "D"]:
                 break
-            print("[!] Enter A, B, C or D.")
+            print_red("[!] Enter A, B, C or D.")
 
         questions.append({
             "text": q_text,
@@ -91,20 +91,20 @@ def create_topic_screen(sock, send_request):
     })
 
     if res["status"] == "OK":
-        print(f"[+] {res['message']}")
+        print_green(f"[+] {res['message']}")
     else:
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
 
 
 def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
     res = send_request(sock, {"action": "list_topics"})
 
     if res["status"] != "OK":
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
         return
 
-    print("\n========== TOPIC LIST ==========")
-    print(f"{'ID':<5} {'Topic Title':<25} {'Author'}")
+    print_blue("\n========== TOPIC LIST ==========")
+    print_yellow(f"{'ID':<5} {'Topic Title':<25} {'Author'}")
     print("-" * 50)
 
     for topic in res["data"]:
@@ -137,7 +137,7 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
             })
 
             if topic_res["status"] != "OK":
-                print(f"[!] Server Error: {topic_res['message']}")
+                print_red(f"[!] Server Error: {topic_res['message']}")
                 return
 
             updated_questions = topic_res["data"]["questions"]
@@ -146,7 +146,7 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
                 q_text = input("Question text: ").strip()
                 if q_text:
                     break
-                print("[!] Question cannot be empty.")
+                print_red("[!] Question cannot be empty.")
 
             while True:
                 a = input("Option A: ").strip()
@@ -156,7 +156,7 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
 
                 if a and b and c and d:
                     break
-                print("[!] Options cannot be empty.")
+                print_red("[!] Options cannot be empty.")
 
             options = [f"A) {a}", f"B) {b}", f"C) {c}", f"D) {d}"]
 
@@ -164,7 +164,7 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
                 ans = input("Correct answer (A/B/C/D): ").strip().upper()
                 if ans in ["A", "B", "C", "D"]:
                     break
-                print("[!] Enter A, B, C or D.")
+                print_red("[!] Enter A, B, C or D.")
 
             updated_questions.append({
                 "text": q_text,
@@ -183,16 +183,16 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
         return
 
     if res["status"] == "OK":
-        print(f"[+] {res['message']}")
+        print_green(f"[+] {res['message']}")
     else:
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
 
 
 def topics_menu(sock, username, send_request, input_int):
     while True:
-        print("\n========================================")
-        print("          TOPIC SETS MANAGER")
-        print("========================================")
+        print_blue("\n========================================")
+        print_blue("          TOPIC SETS MANAGER")
+        print_blue("========================================")
         print("[1] View All Topics & Questions")
         print("[2] Create New Topic Set")
         print("[3] Edit My Topic")
@@ -227,7 +227,7 @@ def play_quiz_screen(sock, room_id, send_request):
         })
 
         if res["status"] != "OK":
-            print(f"[!] Server Error: {res['message']}")
+            print_red(f"[!] Server Error: {res['message']}")
             return
 
         state = res["data"]
@@ -241,15 +241,15 @@ def play_quiz_screen(sock, room_id, send_request):
         count = state["player_count"]
 
         if count != last_count:
-            print(f"Waiting for players ({count}/{state['max_players']})...")
+            print_yellow(f"Waiting for players ({count}/{state['max_players']})...")
             last_count = count
 
         time.sleep(1)
 
-    print("[+] All players ready!")
+    print_green("[+] All players ready!")
 
     for i in range(3, 0, -1):
-        print(f"Starting in {i}...")
+        print_yellow(f"Starting in {i}...")
         time.sleep(1)
 
     while True:
@@ -259,7 +259,7 @@ def play_quiz_screen(sock, room_id, send_request):
         })
 
         if res["status"] != "OK":
-            print(f"[!] Server Error: {res['message']}")
+            print_red(f"[!] Server Error: {res['message']}")
             return
 
         question = res["data"]
@@ -270,9 +270,9 @@ def play_quiz_screen(sock, room_id, send_request):
         q_index = question["q_index"]
         time_limit = question["time_limit"]
 
-        print("\n==================================================")
-        print(f"ROOM #{room_id} | QUESTION {question['question_num']}/{question['total_questions']} | TIME LIMIT: {time_limit}s")
-        print("==================================================")
+        print_blue("\n==================================================")
+        print_blue(f"ROOM #{room_id} | QUESTION {question['question_num']}/{question['total_questions']} | TIME LIMIT: {time_limit}s")
+        print_blue("==================================================")
         print(question["text"])
 
         for option in question["options"]:
@@ -284,7 +284,7 @@ def play_quiz_screen(sock, room_id, send_request):
             if choice in ["A", "B", "C", "D"]:
                 break
 
-            print("[!] Enter A, B, C or D.")
+            print_red("[!] Enter A, B, C or D.")
 
         res = send_request(sock, {
             "action": "submit_answer",
@@ -294,18 +294,18 @@ def play_quiz_screen(sock, room_id, send_request):
         })
 
         if res["status"] != "OK":
-            print(f"[!] Server Error: {res['message']}")
+            print_red(f"[!] Server Error: {res['message']}")
             if res["message"] != "You already answered this question.":
                 return
         else:
             answer = res["data"]
 
             if answer["status"] == "TIMEOUT":
-                print("[!] Time is up! Your answer was too late.")
+                print_red("[!] Time is up! Your answer was too late.")
             else:
-                print(f"[+] Answer '{choice}' sent in {answer['elapsed']}s!")
+                print_green(f"[+] Answer '{choice}' sent in {answer['elapsed']}s!")
 
-        print("Waiting for round results...")
+        print_yellow("Waiting for round results...")
 
         while True:
             res = send_request(sock, {
@@ -315,7 +315,7 @@ def play_quiz_screen(sock, room_id, send_request):
             })
 
             if res["status"] != "OK":
-                print(f"[!] Server Error: {res['message']}")
+                print_red(f"[!] Server Error: {res['message']}")
                 return
 
             result = res["data"]
@@ -325,7 +325,7 @@ def play_quiz_screen(sock, room_id, send_request):
 
             time.sleep(0.5)
 
-        print(f"\n--- ROUND {q_index + 1} RESULTS (Correct: {result['correct_answer']}) ---")
+        print_blue(f"\n--- ROUND {q_index + 1} RESULTS (Correct: {result['correct_answer']}) ---")
 
         for player in result["results"]:
             player_choice = player["choice"]
@@ -333,12 +333,16 @@ def play_quiz_screen(sock, room_id, send_request):
             if player["status"] == "TIMEOUT":
                 player_choice = "TIMEOUT"
 
-            print(f"{player['username']}: {player_choice} ({player['time']}s) -> +{player['points']} pts | Room Total: {player['total_score']} pts")
+            line = f"{player['username']}: {player_choice} ({player['time']}s) -> +{player['points']} pts | Room Total: {player['total_score']} pts"
+            if player["status"] == "CORRECT":
+                print_green(line)
+            else:
+                print_red(line)
 
         if result["game_over"]:
             break
 
-        print("Next question in 2 seconds...")
+        print_yellow("Next question in 2 seconds...")
         time.sleep(2)
 
     res = send_request(sock, {
@@ -347,23 +351,24 @@ def play_quiz_screen(sock, room_id, send_request):
     })
 
     if res["status"] != "OK":
-        print(f"[!] Server Error: {res['message']}")
+        print_red(f"[!] Server Error: {res['message']}")
         return
-
-    print("\n==================================================")
-    print(f"           ROOM #{room_id} - FINAL RESULTS")
-    print("==================================================")
+    
+    print_blue("\n==================================================")
+    print_blue(f"           ROOM #{room_id} - FINAL RESULTS")
+    print_blue("==================================================")
 
     for i, player in enumerate(res["data"]["standings"], 1):
         winner = ""
 
         if player["winner"]:
             winner = " <-- WINNER!"
+            print_green(f"{i}. {player['username']} - {player['score']} pts{winner}")
+        else:
+            print(f"{i}. {player['username']} - {player['score']} pts")
 
-        print(f"{i}. {player['username']} - {player['score']} pts{winner}")
-
-    print("==================================================")
-    print("Scores saved to users.json!")
+    print_blue("==================================================")
+    print_green("Scores saved to users.json!")
     input("Press Enter to continue...")
 
 
@@ -372,17 +377,17 @@ def rooms_menu(sock, username, send_request, input_int):
         res = send_request(sock, {"action": "list_rooms"})
 
         if res["status"] != "OK":
-            print(f"[!] Server Error: {res['message']}")
+            print_red(f"[!] Server Error: {res['message']}")
             return
 
-        print("\n==================================================")
-        print("                   GAME ROOMS")
-        print("==================================================")
-        print(f"{'Room ID':<10} {'Topic (Author)':<35} {'Players':<10} {'Timer':<8} {'Status'}")
+        print_blue("\n==================================================")
+        print_blue("                   GAME ROOMS")
+        print_blue("==================================================")
+        print_yellow(f"{'Room ID':<10} {'Topic (Author)':<35} {'Players':<10} {'Timer':<8} {'Status'}")
         print("-" * 75)
 
         if not res["data"]:
-            print("No available rooms.")
+            print_yellow("No available rooms.")
 
         for room in res["data"]:
             topic = f"{room['topic_title']} ({room['author']})"
@@ -414,19 +419,19 @@ def rooms_menu(sock, username, send_request, input_int):
             })
 
             if res["status"] == "OK":
-                print(f"[+] {res['message']}")
+                print_green(f"[+] {res['message']}")
                 play_quiz_screen(sock, room_id, send_request)
             else:
-                print(f"[!] Server Error: {res['message']}")
+                print_red(f"[!] Server Error: {res['message']}")
 
         elif choice == 2:
             res = send_request(sock, {"action": "list_topics"})
 
             if res["status"] != "OK":
-                print(f"[!] Server Error: {res['message']}")
+                print_red(f"[!] Server Error: {res['message']}")
                 continue
 
-            print("\n========== SELECT TOPIC ==========")
+            print_blue("\n========== SELECT TOPIC ==========")
 
             for topic in res["data"]:
                 print(f"{topic['id']}. {topic['title']} (by {topic['author']})")
@@ -447,10 +452,10 @@ def rooms_menu(sock, username, send_request, input_int):
             })
 
             if res["status"] == "OK":
-                print(f"[+] {res['message']}")
+                print_green(f"[+] {res['message']}")
                 play_quiz_screen(sock, res["data"]["room_id"], send_request)
             else:
-                print(f"[!] Server Error: {res['message']}")
+                print_red(f"[!] Server Error: {res['message']}")
 
         elif choice == 3:
             continue

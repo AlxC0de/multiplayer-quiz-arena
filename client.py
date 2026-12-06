@@ -2,6 +2,7 @@ import json
 import socket
 
 import client_screens
+from colors import print_green, print_red, print_blue, print_yellow
 
 DEFAULT_IP = "127.0.0.1"
 DEFAULT_PORT = 5000
@@ -12,11 +13,11 @@ def connect_to_server():
         client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         client_socket.connect((DEFAULT_IP, DEFAULT_PORT))
 
-        print("[+] Connected to server successfully!")
+        print_green("[+] Connected to server successfully!")
         return client_socket
 
     except (ValueError, OSError):
-        print("[!] Could not connect to server.")
+        print_red("[!] Could not connect to server.")
         return None
 
 
@@ -47,15 +48,15 @@ def validate_int(prompt, min_val=None, max_val=None):
             val = int(input(prompt))
 
         except ValueError:
-            print("[!] Please enter a valid number.")
+            print_red("[!] Please enter a valid number.")
             continue
 
         if min_val is not None and val < min_val:
-            print(f"[!] Minimum value is {min_val}.")
+            print_red(f"[!] Minimum value is {min_val}.")
             continue
 
         if max_val is not None and val > max_val:
-            print(f"[!] Maximum value is {max_val}.")
+            print_red(f"[!] Maximum value is {max_val}.")
             continue
 
         return val
@@ -63,7 +64,7 @@ def validate_int(prompt, min_val=None, max_val=None):
 
 def auth_menu(client_socket):
     while True:
-        print("\n========== AUTHENTICATION ==========")
+        print_blue("\n========== AUTHENTICATION ==========")
         print("[1] Login")
         print("[2] Register")
         print("[0] Exit")
@@ -90,11 +91,11 @@ def auth_menu(client_socket):
         res = send_request(client_socket, request)
 
         if res["status"] == "OK":
-            print(f"[+] {res['message']}")
+            print_green(f"[+] {res['message']}")
             return username
 
         else:
-            print(f"[!] Server Error: {res['message']}")
+            print_red(f"[!] Server Error: {res['message']}")
 
 
 def show_leaderboard(client_socket):
@@ -104,15 +105,15 @@ def show_leaderboard(client_socket):
     )
 
     if res["status"] != "OK":
-        print(f"[!] Error: {res['message']}")
+        print_red(f"[!] Error: {res['message']}")
         return
 
-    print("\n================ GLOBAL LEADERBOARD ================")
-    print(f"{'Rank':<6} {'Player':<15} {'Games':<8} {'Wins':<8} {'Status':<10} {'Score'}")
+    print_blue("\n================ GLOBAL LEADERBOARD ================")
+    print_yellow(f"{'Rank':<6} {'Player':<15} {'Games':<8} {'Wins':<8} {'Status':<10} {'Score'}")
     print("-" * 65)
 
     for i, row in enumerate(res["data"], 1):
-        print(
+        line = (
             f"{i:<6} "
             f"{row['username']:<15} "
             f"{row['games']:<8} "
@@ -120,15 +121,19 @@ def show_leaderboard(client_socket):
             f"{row['status']:<10} "
             f"{row['score']}"
         )
+        if row["status"] == "ONLINE":
+            print_green(line)
+        else:
+            print(line)
 
     input("\nPress Enter to continue...")
 
 
 def main_menu(client_socket, username):
     while True:
-        print("\n===================================")
-        print(f"       WELCOME, {username}!")
-        print("===================================")
+        print_blue("\n===================================")
+        print_blue(f"       WELCOME, {username}!")
+        print_blue("===================================")
         print("[1] Play Quiz (Join or Create Room)")
         print("[2] Topic Sets (View / Create / Edit / Delete)")
         print("[3] Global Leaderboard")
@@ -161,14 +166,14 @@ def main_menu(client_socket, username):
                 {"action": "logout"}
             )
 
-            print("Goodbye!")
+            print_yellow("Goodbye!")
             break
 
 
 def main():
-    print("========================================")
-    print("   WELCOME TO MULTIPLAYER QUIZ ARENA")
-    print("========================================")
+    print_blue("========================================")
+    print_blue("   WELCOME TO MULTIPLAYER QUIZ ARENA")
+    print_blue("========================================")
 
     client_socket = connect_to_server()
 
@@ -183,7 +188,7 @@ def main():
 
     finally:
         client_socket.close()
-        print("[+] Connection closed.")
+        print_yellow("[+] Connection closed.")
 
 
 if __name__ == "__main__":

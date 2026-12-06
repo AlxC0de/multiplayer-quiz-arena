@@ -1,5 +1,7 @@
 import json, socket, threading, time
 import auth, game, quizzes
+from colors import print_green, print_red, print_blue, print_yellow
+
 
 SERVER_IP = "0.0.0.0"
 PORT = 5000
@@ -10,7 +12,16 @@ online_users = [] # list of online users
 # prints a formatted log line to the server console
 def log(tag, message):
     now = time.strftime("%H:%M:%S")
-    print(f"[{now}] [{tag}] {message}")
+    line = f"[{now}] [{tag}] {message}"
+
+    if tag in ("SERVER", "CONNECT"):
+        print_green(line)
+    elif tag == "DISCONNECT":
+        print_red(line)
+    elif tag in ("AUTH", "ROOM"):
+        print_blue(line)
+    else:
+        print_yellow(line)
 
 
 def route_request(request, username):
