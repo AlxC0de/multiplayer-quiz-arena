@@ -156,8 +156,8 @@ def start_server():
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server_socket.bind((SERVER_IP, PORT))
-    server_socket.listen(6)
-    log("SERVER", f"Listening on {SERVER_IP}:{PORT}")
+    server_socket.listen()
+    log("SERVER", f"Listening on {socket.gethostbyname(socket.gethostname())}:{PORT}")
 
     while True:
         client_socket, address = server_socket.accept()
