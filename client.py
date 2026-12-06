@@ -11,12 +11,15 @@ DEFAULT_PORT = 5000
 
 def connect_to_server():
     """
-    Connect to the quiz server using DEFAULT_IP and DEFAULT_PORT.
+    Ask for the server IP (or use DEFAULT_IP) and connect to the quiz server.
     Return the socket if it works, or None if it fails.
     """
+    ip = input(
+        f"Enter Server IP (press Enter for {DEFAULT_IP} if you are connecting to the same machine): "
+    ).strip() or DEFAULT_IP
     try:
         client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        client_socket.connect((DEFAULT_IP, DEFAULT_PORT))
+        client_socket.connect((ip, DEFAULT_PORT))
 
         print_green("[+] Connected to server successfully!")
         return client_socket
