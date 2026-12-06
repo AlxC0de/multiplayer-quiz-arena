@@ -1,3 +1,4 @@
+# Toirov Asilbek
 import time
 import auth
 import quizzes

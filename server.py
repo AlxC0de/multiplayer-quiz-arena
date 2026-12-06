@@ -1,3 +1,4 @@
+# Surayegin Aleksandr
 import json, socket, threading, time
 import auth, game, quizzes
 from colors import print_green, print_red, print_blue, print_yellow
@@ -118,6 +119,10 @@ def route_request(request, username):
 
 
 def handle_client(client_socket, address):
+    """
+    Handle one connected client in its own thread.
+    Read requests, send replies, and clean up the user's data when they leave.
+    """
     log("CONNECT", f"{address} connected.")
     username = None
 
@@ -140,6 +145,7 @@ def handle_client(client_socket, address):
 
     log("DISCONNECT", f"{address} (user: {username})")
     client_socket.close()
+
 
 # Loads the saved data and start the TCP server.
 def start_server():

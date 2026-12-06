@@ -1,8 +1,13 @@
+#O'lmasov Mirjalol
 import time
 from colors import print_green, print_red, print_blue, print_yellow
 
 
 def view_topics_screen(sock, username, send_request, input_int):
+    """
+    Get all topics from the server and show them in a table.
+    Let the user pick a topic ID to see its questions and answers.
+    """
     res = send_request(sock, {"action": "list_topics"})
 
     if res["status"] != "OK":
@@ -42,6 +47,10 @@ def view_topics_screen(sock, username, send_request, input_int):
 
 
 def create_topic_screen(sock, send_request):
+    """
+    Ask the user for a topic title and questions,
+    then send them to the server to create a new topic.
+    """
     print_blue("\n========== CREATE NEW TOPIC ==========")
     title = input("Enter new topic title (or '0' to cancel): ").strip()
 
@@ -97,6 +106,10 @@ def create_topic_screen(sock, send_request):
 
 
 def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
+    """
+    Show all topics and let the user delete a topic (mode='delete')
+    or change its title and add a new question (mode='update').
+    """
     res = send_request(sock, {"action": "list_topics"})
 
     if res["status"] != "OK":
@@ -189,6 +202,9 @@ def edit_or_delete_topic_screen(sock, username, send_request, input_int, mode):
 
 
 def topics_menu(sock, username, send_request, input_int):
+    """
+    Show the topic menu to view, create, edit, or delete topics.
+    """
     while True:
         print_blue("\n========================================")
         print_blue("          TOPIC SETS MANAGER")
@@ -218,6 +234,10 @@ def topics_menu(sock, username, send_request, input_int):
 
 
 def play_quiz_screen(sock, room_id, send_request):
+    """
+    Run the quiz game on the client: wait for players, show questions,
+    send answers, wait for round results, and show the final scores.
+    """
     last_count = -1
 
     while True:
@@ -353,7 +373,7 @@ def play_quiz_screen(sock, room_id, send_request):
     if res["status"] != "OK":
         print_red(f"[!] Server Error: {res['message']}")
         return
-    
+
     print_blue("\n==================================================")
     print_blue(f"           ROOM #{room_id} - FINAL RESULTS")
     print_blue("==================================================")
@@ -373,6 +393,10 @@ def play_quiz_screen(sock, room_id, send_request):
 
 
 def rooms_menu(sock, username, send_request, input_int):
+    """
+    Show all open game rooms and let the user join a room,
+    create a new room, or refresh the list.
+    """
     while True:
         res = send_request(sock, {"action": "list_rooms"})
 

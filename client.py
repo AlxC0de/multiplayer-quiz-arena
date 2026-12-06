@@ -1,3 +1,4 @@
+# Abidjanov Muhammad Ali
 import json
 import socket
 
@@ -9,6 +10,10 @@ DEFAULT_PORT = 5000
 
 
 def connect_to_server():
+    """
+    Connect to the quiz server using DEFAULT_IP and DEFAULT_PORT.
+    Return the socket if it works, or None if it fails.
+    """
     try:
         client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         client_socket.connect((DEFAULT_IP, DEFAULT_PORT))
@@ -22,6 +27,10 @@ def connect_to_server():
 
 
 def send_request(client_socket, data):
+    """
+    Send a JSON request to the server and return the server's JSON reply.
+    Return an error message if the connection is lost.
+    """
     try:
         client_socket.send(json.dumps(data).encode())
 
@@ -43,6 +52,10 @@ def send_request(client_socket, data):
 
 
 def validate_int(prompt, min_val=None, max_val=None):
+    """
+    Keep asking the user until they enter a valid number
+    between min_val and max_val (if given).
+    """
     while True:
         try:
             val = int(input(prompt))
@@ -63,6 +76,10 @@ def validate_int(prompt, min_val=None, max_val=None):
 
 
 def auth_menu(client_socket):
+    """
+    Show the login and register menu and send the user's details to the server.
+    Return the username if it works, or None to exit.
+    """
     while True:
         print_blue("\n========== AUTHENTICATION ==========")
         print("[1] Login")
@@ -99,6 +116,10 @@ def auth_menu(client_socket):
 
 
 def show_leaderboard(client_socket):
+    """
+    Get the leaderboard from the server and print it as a table.
+    Online players are shown in green.
+    """
     res = send_request(
         client_socket,
         {"action": "leaderboard"}
@@ -130,6 +151,10 @@ def show_leaderboard(client_socket):
 
 
 def main_menu(client_socket, username):
+    """
+    Show the main menu after login so the user can play, manage topics,
+    view the leaderboard, or log out.
+    """
     while True:
         print_blue("\n===================================")
         print_blue(f"       WELCOME, {username}!")
@@ -191,5 +216,4 @@ def main():
         print_yellow("[+] Connection closed.")
 
 
-if __name__ == "__main__":
-    main()
+main()

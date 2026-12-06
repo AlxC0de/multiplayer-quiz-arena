@@ -1,3 +1,4 @@
+# Yusupov Mamur
 import json
 import os
 
@@ -113,7 +114,10 @@ def get_default_topics():
 
 
 def load_quizzes():
-    # if there is no file yet, we create it with default topics
+    """
+    Load all quiz topics from QUIZZES_FILE.
+    If the file does not exist, create it with the default SYSTEM topics.
+    """
     if not os.path.exists(QUIZZES_FILE):
         data = get_default_topics()
         save_quizzes(data)
