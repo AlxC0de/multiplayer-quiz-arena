@@ -234,6 +234,18 @@ def submit_answer(room_id, username, q_index, choice):
         return {"status": "ERROR", "message": "Round has not started yet."}
 
     if username in room["answers"][q_index]:
+        existing = room["answers"][q_index][username]
+        if existing["status"] == "TIMEOUT":
+            return {
+                "status": "OK",
+                "message": "Time is up! Your answer was too late.",
+                "data": {
+                    "choice": existing["choice"],
+                    "elapsed": existing["time"],
+                    "points": 0,
+                    "status": "TIMEOUT"
+                }
+            }
         return {"status": "ERROR", "message": "You already answered this question."}
 
     choice = str(choice).strip().upper()
